@@ -10,7 +10,6 @@
           dense
           round
           icon="menu"
-          aria-label="Menu"
           @click="toggleLeftDrawer"
         />
 
@@ -21,12 +20,8 @@
       </q-toolbar>
     </q-header>
 
-    <!-- MENU LATERAL -->
-    <q-drawer
-      v-model="leftDrawerOpen"
-      show-if-above
-      bordered
-    >
+    <!-- DRAWER -->
+    <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
       <q-list>
 
         <q-item-label header>
@@ -54,36 +49,36 @@
 import { ref } from 'vue'
 import EssentialLink from 'components/EssentialLink.vue'
 
-const linksList = [
-  {
-    title: 'Inicio',
-    caption: 'Página principal',
-    icon: 'home',
-    link: '/',
-  },
-  {
-    title: 'Usuarios',
-    caption: 'Gestión de usuarios',
-    icon: 'people',
-    link: '#',
-  },
-  {
-    title: 'Vehículos',
-    caption: 'Control vehicular',
-    icon: 'directions_car',
-    link: '#',
-  },
-  {
-    title: 'Configuración',
-    caption: 'Sistema',
-    icon: 'settings',
-    link: '#',
-  },
-]
-
 const leftDrawerOpen = ref(false)
 
 function toggleLeftDrawer () {
   leftDrawerOpen.value = !leftDrawerOpen.value
 }
+
+const linksList = [
+  {
+    title: 'Inicio',
+    caption: 'Página principal',
+    icon: 'home',
+    link: '/'
+  },
+  {
+    title: 'Usuarios',
+    caption: 'Gestión de usuarios',
+    icon: 'people',
+    link: '/usuarios'
+  },
+  {
+    title: 'Vehículos',
+    caption: 'Control vehicular',
+    icon: 'directions_car',
+    link: '/vehiculos'
+  },
+  {
+    title: 'Configuración',
+    caption: 'Sistema',
+    icon: 'settings',
+    link: '/configuracion'
+  }
+]
 </script>

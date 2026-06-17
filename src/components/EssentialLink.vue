@@ -1,36 +1,47 @@
 <template>
-  <q-item clickable tag="a" target="_blank" :href="props.link">
-    <q-item-section v-if="props.icon" avatar>
-      <q-icon :name="props.icon" />
+  <q-item
+    clickable
+    v-ripple
+    :to="link"
+    exact
+  >
+
+    <!-- ICONO -->
+    <q-item-section avatar>
+      <q-icon :name="icon" />
     </q-item-section>
 
+    <!-- TEXTO -->
     <q-item-section>
-      <q-item-label>{{ props.title }}</q-item-label>
-      <q-item-label caption>{{ props.caption }}</q-item-label>
+      <q-item-label>
+        {{ title }}
+      </q-item-label>
+
+      <q-item-label caption>
+        {{ caption }}
+      </q-item-label>
     </q-item-section>
+
   </q-item>
 </template>
 
 <script setup>
-const props = defineProps({
+defineProps({
   title: {
     type: String,
-    required: true,
+    required: true
   },
-
   caption: {
     type: String,
-    default: '',
+    default: ''
   },
-
-  link: {
-    type: String,
-    default: '#',
-  },
-
   icon: {
     type: String,
-    default: '',
+    required: true
   },
+  link: {
+    type: String,
+    required: true
+  }
 })
 </script>
